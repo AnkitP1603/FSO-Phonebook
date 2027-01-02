@@ -9,6 +9,8 @@ yarn-error.log*
 
 # Compiled binary addons (http://nodejs.org/api/addons.html)
 build/Release
+dist/
+build/
 
 # Dependency directories
 node_modules/
@@ -35,3 +37,5 @@ typings/
 .yarn-integrity
 
 .env
+.env.*
+!.env.example
