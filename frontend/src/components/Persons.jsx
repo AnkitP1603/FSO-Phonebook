@@ -1,6 +1,5 @@
 import React from "react";
 import Person from "./Person";
-import phoneService from "../services/phoneService";
 
 function Persons({ filteredPersons, handleDeletePerson }) {
   return (
