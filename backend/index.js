@@ -21,11 +21,9 @@ app.use(express.json())
 morgan.token('body', (req) => {
   return JSON.stringify(req.body)
 })
-app.use(
-  morgan(
-    '>> :method :url :status :res[content-length] - :response-time ms | :body',
-  ),
-)
+app.use(morgan(
+  '>> :method :url :status :res[content-length] - :response-time ms | :body',
+))
 
 app.get('/api/info', (req, res, next) => {
   Person.countDocuments({})
@@ -120,8 +118,7 @@ const errorHandler = (error, req, res, next) => {
 
 app.use(errorHandler)
 
-
 const PORT = process.env.PORT || 3001
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`)
+  console.log(`Server running on port: ${PORT}`)
 })
