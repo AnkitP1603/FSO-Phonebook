@@ -84,7 +84,7 @@ app.delete('/api/persons/:id', (req, res, next) => {
     .catch((error) => next(error))
 })
 
-app.put('/api/persons/:id', (req, res, next) =>{
+app.put('/api/persons/:id', (req, res, next) => {
   const id = req.params.id
   const body = req.body
   Person.findById(id)
