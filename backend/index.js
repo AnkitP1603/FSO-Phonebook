@@ -29,26 +29,26 @@ app.use(
 
 app.get('/api/info', (req, res, next) => {
   Person.countDocuments({})
-  .then((count) => {
+    .then((count) => {
       const date = new Date()
       res
-      .status(200)
-      .send(`<p>Phonebook has info for ${count} people</p><p>${date}</p>`)
+        .status(200)
+        .send(`<p>Phonebook has info for ${count} people</p><p>${date}</p>`)
     })
     .catch((error) => next(error))
-  })
-  
-  app.get('/api/persons', (req, res, next) => {
-    Person.find({})
+})
+
+app.get('/api/persons', (req, res, next) => {
+  Person.find({})
     .then((persons) => {
       res.status(200).json(persons)
     })
     .catch((error) => next(error))
-  })
-  
-  app.get('/api/persons/:id', (req, res, next) => {
-    const id = req.params.id
-    Person.findById(id)
+})
+
+app.get('/api/persons/:id', (req, res, next) => {
+  const id = req.params.id
+  Person.findById(id)
     .then((person) => {
       if (person) {
         res.status(200).json(person)
@@ -61,23 +61,23 @@ app.get('/api/info', (req, res, next) => {
 
 app.post('/api/persons', (req, res, next) => {
   const body = req.body
-  
+
   const newPerson = new Person({
     name: body.name,
     number: body.number,
   })
-  
+
   newPerson
-  .save()
+    .save()
     .then((savedPerson) => {
       res.status(201).json(savedPerson)
     })
     .catch((error) => next(error))
-  })
-  
-  app.delete('/api/persons/:id', (req, res, next) => {
-    const id = req.params.id
-    Person.findByIdAndDelete(id)
+})
+
+app.delete('/api/persons/:id', (req, res, next) => {
+  const id = req.params.id
+  Person.findByIdAndDelete(id)
     .then(() => {
       res.status(204).end()
     })
