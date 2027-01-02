@@ -9,7 +9,7 @@ on:
             - main
         types: [opened, synchronize, reopened]
 
-permissons:
+permissions:
   contents: write
 
 jobs:
